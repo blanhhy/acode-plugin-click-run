@@ -3,7 +3,7 @@
   "id": "acode.plugin.clickrun",
   "name": "Click Run",
   "main": "main.js",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "readme": "readme.md",
   "changelogs": "changelogs.md",
   "repository": "https://github.com/blanhhy/acode-plugin-click-run",
