@@ -2,7 +2,7 @@
 
 # <center> Click Run </center>
 
-![screenshort1](docs/images/screenshort1.jpg)
+![screenshort1](https://raw.githubusercontent.com/blanhhy/acode-plugin-click-run/refs/heads/main/docs/images/screenshort1.jpg)
 
 <center> Individual run button for each plugin. </center>
 
