@@ -1,44 +1,20 @@
-# Click Run
 
-A single button for every runner plugin.
 
-<img width="1080" height="810" alt="1000170708" src="https://github.com/user-attachments/assets/4472bc26-4fca-4bf0-ab95-125d8b33272d" />
+# <center> Click Run </center>
 
-Acode has no unified run button API, 
-so each plugin with runner logic adds its own button to the editor header. 
-When several runner plugins are installed 
-the header fills up with look-alike play buttons that are hard to tell apart.
+![screenshort1](docs/images/screenshort1.jpg)
+
+<center> Individual run button for each plugin. </center>
+
+---
+
+Acode lacks a unified API for the [**▶**] button, which results in every plugin that includes execution logic adding its own button to the header. 
+
+If several such plugins are installed, the header becomes cluttered with nearly identical [**▶**] buttons—making them difficult to distinguish—while also severely encroaching on the limited screen space at the top of the mobile interface.
 
 Click Run fixes that:  
 
-Plugins register their run actions once 
-and Click Run renders one button and one menu for all of them.
-
-## Behavior
-
-- The button only appears while at least one registered runner can run the
-  active file or project.
-- Tapping it opens a menu of all active runners: project runners on top, file
-  runners below, separated by a light divider.
-- When exactly one single-file runner is active, the menu is skipped and that
-  runner is executed directly.
-- Active runners are re-evaluated when the active file changes, is renamed,
-  saved or loaded, when folders are added, removed or updated, when file
-  content changes (debounced), and when runners are registered or
-  unregistered.
-
-## Build
-
-```sh
-npm install
-npm run dev        # watch, serve on :3000, rebuild plugin.zip
-npm run typecheck
-npm run build      # typecheck, bundle, write plugin.zip
-```
-
-In Acode, install from **Plugins → + → Remote** using
-`http://<your-ip>:3000/plugin.zip`.
-
+Click Run provides a menu containing various runners, which is then rendered as a single, unified button.
 
 # Click-run APIs
 
@@ -46,9 +22,7 @@ Below are some guidelines to help you use the Click-run API.
 
 ## Registering a runner
 
-Click Run defines the `runButton` module. Plugin load order is not guaranteed,
-so wait for the plugin before requiring the module and handle the case where
-Click Run is not installed:
+Click Run defines the `runButton` module. Plugin load order is not guaranteed, so wait for the plugin before requiring the module and handle the case where Click Run is not installed:
 
 ```js
 const CLICK_RUN_PLUGIN_ID = "acode.plugin.clickrun";
@@ -79,8 +53,6 @@ withRunButton((runButton) => {
     runnable: ({ file }) => !!file && file.filename.endsWith(".mylang"),
     run: ({ file }) => runMyLang(file),
   });
-
-  // Call dispose() from your plugin's unmount callback.
 });
 ```
 
@@ -88,7 +60,7 @@ withRunButton((runButton) => {
 
 ```js
 withRunButton((runButton) => {
-  runButton.registerProjectRunner({
+  const dispose = runButton.registerProjectRunner({
     id: "my.plugin.project",
     name: "Run MyLang project",
     runnable: ({ folder }) => !!folder && hasProjectMarker(folder.url),
@@ -96,6 +68,9 @@ withRunButton((runButton) => {
   });
 });
 ```
+
+>[!Note]
+> Call `dispose()` from **your plugin**'s unmount callback.
 
 ## API
 
@@ -139,10 +114,9 @@ withRunButton((runButton) => {
 
 ## Notes
 
-- Register once and dispose on plugin unmount. Registrations live in a shared
-  store, so runner plugins are not asked to register again when Click Run is
-  reloaded or updated.
+- Register once and dispose on plugin unmount. 
+  >Registrations live in a shared store, so runner plugins are not asked to register again when Click Run is reloaded or updated.
 - `id` values must be unique across plugins (prefix them with your plugin id).
-  Registering a duplicate id replaces the previous runner.
-- Keep `runnable()` cheap: it runs for every registered runner on every
-  file/folder/content change.
+  >Registering a duplicate id replaces the previous runner.
+- Keep `runnable()` cheap.
+  >It runs for every registered runner on every file/folder/content change.
