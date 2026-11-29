@@ -100,11 +100,15 @@ export class RunButtonUI {
 
 		const active = await this.#api.refresh();
 		if (!this.#attached || !active.length) {
+			this.#$menu?.destroy();
+			this.#$menu = null;
 			logInfo(`run button clicked, but ${active.length} runners are active`);
 			return;
 		}
 
 		if (active.length === 1 && active[0].category === "file") {
+			this.#$menu?.destroy();
+			this.#$menu = null;
 			logInfo(`single file runner active, running "${active[0].name}" directly`);
 			await this.#run(active[0]);
 			return;
@@ -133,11 +137,12 @@ export class RunButtonUI {
 
 	#openMenu(active: RunAction[]): void {
 		const contextMenu = acode.require("contextMenu");
+		const rect = this.#$btn.getBoundingClientRect();
 
 		this.#$menu?.destroy();
 		this.#$menu = contextMenu({
 			top: "6px",
-			toggler: this.#$btn,
+			right: `${Math.round(innerWidth - rect.right)}px`,
 			transformOrigin: "top right",
 			items: [],
 			innerHTML: () => this.#renderMenu(active),
