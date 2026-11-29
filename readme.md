@@ -4,7 +4,7 @@
 
 ![screenshort1](https://raw.githubusercontent.com/blanhhy/acode-plugin-click-run/refs/heads/main/docs/images/screenshort1.jpg)
 
-<center> Individual run button for each plugin. </center>
+<center> One button for all plugins. </center>
 
 ---
 
